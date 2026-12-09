@@ -42,6 +42,24 @@ VirtualMachine >> fullGCCountCanopy [
 ]
 
 { #category : '*Canopy-Metrics' }
+VirtualMachine >> idleTimeCanopy [
+	"Microseconds the idle process spent sleeping in the VM since start-up (VM parameter 16).
+	It only grows, so it is a counter: its rate over a window is the share of that window the
+	image had nothing to do, and one minus that is how busy the single Pharo thread was.
+
+	A VM that does not tally it answers 0 for ever - the stock VM did until pharo-vm PR #1042.
+	Written out, that zero would read as an image that never idles, so it is no reading."
+
+	<canopyValue: #idleTime>
+	| idle |
+	idle := self parameterAt: 16.
+	^ CanopyMetric new
+		type: #counter;
+		description: 'Microseconds the VM spent idle since start-up';
+		value: (idle = 0 ifFalse: [ idle ])
+]
+
+{ #category : '*Canopy-Metrics' }
 VirtualMachine >> incrementalGCCountCanopy [
 	<canopyValue: #incrementalGCCount>
 	^ CanopyMetric new

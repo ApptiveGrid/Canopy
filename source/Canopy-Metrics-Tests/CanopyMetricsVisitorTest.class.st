@@ -315,3 +315,16 @@ CanopyMetricsVisitorTest >> testALeafThatRaisesCostsThatLeafAndNotTheScrape [
 	self deny: (output includesSubstring: 'brokenReading').
 	self assert: (output includesSubstring: 'workingReading 42 ')
 ]
+
+{ #category : 'as yet unclassified' }
+CanopyMetricsVisitorTest >> testIdleTimeIsACounterUnderTheVirtualMachine [
+	"VM parameter 16 counts idle microseconds only on a VM that tallies them. Where it stays 0
+	the metric has no value, and so no line on the scrape - a 0 there would claim the image
+	never idles. Where it counts, the value is positive."
+	| idle |
+	Canopy useNewInstanceDuring: [
+		VirtualMachine canopyRegister.
+		idle := (Canopy instance / #pharo / #virtualMachine / #idleTime) valueHolder ].
+	self assert: idle type equals: #counter.
+	idle value ifNotNil: [ :microseconds | self assert: microseconds > 0 ]
+]
