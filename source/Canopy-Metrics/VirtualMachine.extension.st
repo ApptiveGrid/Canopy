@@ -134,8 +134,8 @@ VirtualMachine >> tenureCountCanopy [
 VirtualMachine >> totalFullGCTimeCanopy [
 	<canopyValue: #totalFullGCTime>
 	^ CanopyMetric new
-		type: #gauge;
-		description: 'The amount of time for a full GC';
+		type: #counter;
+		description: 'Milliseconds spent in full garbage collections since start-up';
 		value: self totalFullGCTime
 ]
 
@@ -143,8 +143,8 @@ VirtualMachine >> totalFullGCTimeCanopy [
 VirtualMachine >> totalIncrementalGCTimeCanopy [
 	<canopyValue: #totalIncrementalGCTime>
 	^ CanopyMetric new
-		type: #gauge;
-		description: 'The amount of time for a incremental GC';
+		type: #counter;
+		description: 'Milliseconds spent in incremental garbage collections since start-up';
 		value: self totalIncrementalGCTime
 ]
 
